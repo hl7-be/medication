@@ -37,6 +37,8 @@ Description: "Medication Line profile - contains the overview information for a 
 
 
 * extension[adherence].extension[code] MS
+* extension[recorder].value[x] only Reference(BePractitioner or BePractitionerRole or BePatient)
+* extension[recorder] ^short = "The person who recorded the medication line"
 
 
 * extension[exposure-category] ^short = "Exposure category"
