@@ -10,9 +10,9 @@ Characteristics: #can-be-target
 * identifier 1..* Identifier "Unique identifier" "A unique identifier for the medication line. This identifier alone may be the same for different versions of the medication line."
 
 //* versionIdentifier 0..1 string "Version of the medication line at the time the content was recorded or last updated."
-// .extension[artifactVersion]
+// .extension[businessVersion]
 * recordedDate 1..1 dateTime "Timestamp the medication line content was recorded or last updated."
-// .extension[artifactDate]
+// .extension[recordedDate]
   * ^comment = " We consider this is redundant with the above, given the intended use in Belgium (version is a date). How to ensure the compatibility?"
 
 * recorder 1..1 Reference(BePractitioner) "Recorder"
