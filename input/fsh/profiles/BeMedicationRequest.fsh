@@ -3,6 +3,11 @@ Description: "If isOffLabelUse is true, reason must be provided"
 Severity: #error
 Expression: "extension.where(url = 'https://www.ehealth.fgov.be/standards/fhir/medication/StructureDefinition/offLabel').hasValue() implies extension.where(url = 'https://www.ehealth.fgov.be/standards/fhir/medication/StructureDefinition/offlabel').exists()"
 
+Invariant: be-inv-prescription-based-on-medication-line
+Description: "A prescription SHOULD refer to the medication line it is based on (extension basedOnMedicationLine)."
+Severity: #warning
+Expression: "extension.where(url = 'https://www.ehealth.fgov.be/standards/fhir/medication/StructureDefinition/BasedOnMedicationLine').exists()"
+
 
 Profile: BeMedicationPrescription
 Title: "BeMedicationPrescription"
@@ -34,9 +39,11 @@ Description: "Medication Request profile - The common structure for medication r
   http://hl7.org/fhir/5.0/StructureDefinition/extension-MedicationRequest.statusChanged named statusChanged 0..1 MS
 
 * obeys dosage-override-reason-required
+* obeys be-inv-prescription-based-on-medication-line
 * dosageInstruction only BeDosage
 
 * extension[basedOnMedicationLine] ^short = "Medication Line where this prescription is based upon"
+* extension[basedOnMedicationLine] ^comment = "A prescription SHOULD be based on a medication line. The element is optional because some prescriptions have no medication line, for example products that are not part of the medication schema; a missing value gives a warning (be-inv-prescription-based-on-medication-line)."
 //* extension[organization] ^short = "The organization where the requester is operating, e.g. an hospital"
 * extension[instructionsForReimbursement] ^short = "Instructions for reimbursement"
 * extension[statusChanged] ^short = "Indicates when the status of the medication request was last changed."
