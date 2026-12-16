@@ -281,6 +281,7 @@ parameters:
   apply-version: 'true'  
   pin-canonicals: pin-multiples
   special-url-base: https://www.ehealth.fgov.be/standards/fhir/terminology
+  special-url: https://www.ehealth.fgov.be/standards/fhir/core/StructureDefinition/be-ext-business-version
   path-history: https://www.ehealth.fgov.be/standards/fhir/medication/history.html
 
 
