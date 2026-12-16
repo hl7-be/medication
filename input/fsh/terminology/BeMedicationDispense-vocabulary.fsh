@@ -17,39 +17,51 @@ Description: "Naming System - CNK Product Codes"
 
 
 
-Instance: be-ns-prescription-ids
+Instance: be-ns-prescription-id
 InstanceOf: NamingSystem
 Usage: #definition
-Description: "Naming System - Prescription IDs"
+Description: "Naming System - Prescription identifiers (Recip-e)"
+* extension[0].url = "http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.url"
+* extension[=].valueUri = "https://www.ehealth.fgov.be/standards/fhir/terminology/NamingSystem/be-ns-prescription-id"
 * status = #active
-* name = "BeNSPrescriptions"
-* date = "2020-07-24"
+* name = "BeNSPrescriptionId"
+* date = "2026-12-16"
 * kind = #identifier
-* description = "Naming System - Prescription IDs"
+* description = "Naming System - Prescription identifiers (Recip-e). Decided by the medication WG on 2026-10-27 and 2026-12-08 (#360, #373). Hosted in this IG with the terminology canonical until the terminology IG publishes it."
 * uniqueId[0].type = #uri
-* uniqueId[0].value = "http://ehealth.fgov.be/standards/fhir/medication/NamingSystem/be-ns-prescription"
+* uniqueId[0].value = "https://www.ehealth.fgov.be/standards/fhir/medication/NamingSystem/be-ns-prescription-id"
 * uniqueId[0].preferred = true
-* uniqueId[0].comment = "The value BeMedicationPrescription requires (identifier recip-e). Pending decision (#373): add the https and www form."
+* uniqueId[0].comment = "The value BeMedicationPrescription requires (identifier recip-e)."
 * uniqueId[1].type = #uri
-* uniqueId[1].value = "https://www.ehealth.fgov.be/standards/fhir/NamingSystem/prescription-id"
+* uniqueId[1].value = "http://ehealth.fgov.be/standards/fhir/medication/NamingSystem/be-ns-prescription"
 * uniqueId[1].preferred = false
-* uniqueId[1].comment = "Published preferred uniqueId of this NamingSystem up to medication 1.1.1. Pending decision (#373): keep or remove."
+* uniqueId[1].comment = "Value required by BeMedicationPrescription up to medication 1.1.x. Legacy, not to be used for new data."
+* uniqueId[2].type = #uri
+* uniqueId[2].value = "https://www.ehealth.fgov.be/standards/fhir/NamingSystem/prescription-id"
+* uniqueId[2].preferred = false
+* uniqueId[2].comment = "Preferred uniqueId of the NamingSystem be-ns-prescription-ids published up to medication 1.1.1. Legacy, not to be used for new data."
 * jurisdiction = http://unstats.un.org/unsd/methods/m49/m49.htm#056
 
 
-Instance: be-ns-medicationline
+Instance: be-ns-medicationline-id
 InstanceOf: NamingSystem
 Usage: #definition
-Description: "Naming System - Medication line IDs (VIDIS)"
+Description: "Naming System - Medication line identifiers (VIDIS)"
+* extension[0].url = "http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.url"
+* extension[=].valueUri = "https://www.ehealth.fgov.be/standards/fhir/terminology/NamingSystem/be-ns-medicationline-id"
 * status = #active
-* name = "BeNSMedicationLine"
-* date = "2026-11-11"
+* name = "BeNSMedicationLineId"
+* date = "2026-12-16"
 * kind = #identifier
-* description = "Naming System - Medication line IDs (VIDIS)"
+* description = "Naming System - Medication line identifiers (VIDIS). Decided by the medication WG on 2026-12-08 (#360, #373). Hosted in this IG with the terminology canonical until the terminology IG publishes it."
 * uniqueId[0].type = #uri
-* uniqueId[0].value = "http://ehealth.fgov.be/standards/fhir/medication/NamingSystem/be-ns-medicationline"
+* uniqueId[0].value = "https://www.ehealth.fgov.be/standards/fhir/medication/NamingSystem/be-ns-medicationline-id"
 * uniqueId[0].preferred = true
-* uniqueId[0].comment = "The value BeMedicationLine requires (identifier vidis). Pending decision (#373): add the https and www form."
+* uniqueId[0].comment = "The value BeMedicationLine requires (identifier vidis)."
+* uniqueId[1].type = #uri
+* uniqueId[1].value = "http://ehealth.fgov.be/standards/fhir/medication/NamingSystem/be-ns-medicationline"
+* uniqueId[1].preferred = false
+* uniqueId[1].comment = "Value required by BeMedicationLine up to medication 1.1.x. Legacy, not to be used for new data."
 * jurisdiction = http://unstats.un.org/unsd/methods/m49/m49.htm#056
 
 
