@@ -55,6 +55,8 @@ For the full definition see here: [http://hl7.org/fhir/R5/medicationrequest-defi
 * medication[x] ^short = "The prescribed product, coded with the Belgian authentic source SAM v2"
 * medication[x] ^binding.strength = #example
 * medication[x] ^binding.description = "The medication is identified with a code from the Belgian authentic source SAM v2 (CTI-extended, CNK, VMP group, or ATC), or by a magistral formula. The FHIR example value set of SNOMED CT medication codes is not used in Belgium."
+* medication[x].extension contains BeExtMedicationType named medicationType 0..1 MS
+* medication[x].extension[medicationType] ^short = "Type of medication - magistral, medicinal product, non-medicinal product"
 * reasonCode MS // only if reason/indication is allowed?
 * reasonReference MS // only if reason/indication is allowed?
 * supportingInformation MS
