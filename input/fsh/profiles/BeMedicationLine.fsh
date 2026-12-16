@@ -29,8 +29,7 @@ Description: "Medication Line profile - contains the overview information for a 
     BeMedicationExposureCategory named exposure-category 0..1 MS and 
 //    DispenseRequestNeededCategory named dispense-request-needed 0..1 MS and 
     //VisibilityFlag named visibility-flag 0..1 MS and 
-    http://hl7.org/fhir/StructureDefinition/artifact-version named artifact-version 1..1 MS and
-    http://hl7.org/fhir/StructureDefinition/artifact-date named artifact-date 0..1 MS and
+    BeExtBusinessVersion named businessVersion 1..1 MS and
 
     http://hl7.org/fhir/5.0/StructureDefinition/extension-MedicationStatement.adherence named adherence 1..1 MS
 //    BeExtAdherenceStatus named adherenceStatus 1..1 MS
@@ -42,8 +41,8 @@ Description: "Medication Line profile - contains the overview information for a 
 * extension[exposure-category] ^short = "Exposure category"
 //* extension[dispense-request-needed] ^short = "Indication of whether a dispense request is needed for delivering the medication"
 //* extension[visibility-flag] ^short = "Coded preference or assertion about the visibility of the medication line"
-* extension[artifact-version] ^short = "The business version of the medication line - this version changes when the content update is considered clinically relevant"
-* extension[artifact-date] ^short = "The business-relevant recorded date - the date the medication line was created or changed"
+* extension[businessVersion] ^short = "The business version of the medication line - this version changes when the content update is considered clinically relevant"
+* extension[businessVersion] ^comment = "This is the business version, not the technical version in meta.versionId. A reference to a specific version of a medication line uses the technical version."
 * extension[adherence].extension[code] ^short = "Indicates whether the medication is or is not being consumed or administered"
 * extension[adherence].extension[code] ^comment = """This is a FHIR R5 element, preadopted as an extension in this FHIR R4 specification. 
 For the full definition see here: [http://hl7.org/fhir/R5/medicationstatement-definitions.html#MedicationStatement.adherence](http://hl7.org/fhir/R5/medicationstatement-definitions.html#MedicationStatement.adherence)"""
