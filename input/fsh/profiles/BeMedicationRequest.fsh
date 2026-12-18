@@ -27,7 +27,7 @@ Description: "Medication Request profile - The common structure for medication r
 * identifier contains recip-e 0..1 MS
 * identifier[recip-e] ^short = "Recip-E identifier"
 * identifier[recip-e] ^definition = "The national identifier for medication requests."
-* identifier[recip-e].system = "http://ehealth.fgov.be/standards/fhir/medication/NamingSystem/be-ns-prescription"
+* identifier[recip-e].system = "https://www.ehealth.fgov.be/standards/fhir/medication/NamingSystem/be-ns-prescription-id"
 * identifier[recip-e].value MS
 * groupIdentifier MS
 

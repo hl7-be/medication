@@ -15,7 +15,7 @@ Description: "Medication Line profile - contains the overview information for a 
 * identifier contains vidis 0..1 MS
 * identifier[vidis] ^short = "VIDIS identifier"
 * identifier[vidis] ^definition = "The national identifier for medication lines."
-* identifier[vidis].system = "http://ehealth.fgov.be/standards/fhir/medication/NamingSystem/be-ns-medicationline"
+* identifier[vidis].system = "https://www.ehealth.fgov.be/standards/fhir/medication/NamingSystem/be-ns-medicationline-id"
 * identifier[vidis].value MS
 
 * medication[x]
