@@ -134,7 +134,6 @@ groups:
     - StructureDefinition/BeExtOffLabel
     - StructureDefinition/BasedOnMedicationLine
     - StructureDefinition/BeExtRecordedDate
-    - StructureDefinition/BeExtRecorder
     - StructureDefinition/BeExtInstructionsForReimbursement
     - StructureDefinition/BeExtMedicationType
     - StructureDefinition/BeExtMedicationLineRegistrationStatus
