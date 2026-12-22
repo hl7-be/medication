@@ -3,7 +3,7 @@ InstanceOf: BeMedicationPrescription
 Usage: #example
 Title: "Prescription Example 02 - Hukyndra"
 Description: "Hukyndra 6 x 40mg/0.4ml - Loading dose: week 0: 80mg, week 2: 40mg, then 40mg every 2 weeks"
-* identifier[+].system = "http://ehealth.fgov.be/standards/fhir/medication/NamingSystem/be-ns-prescription"
+* identifier[+].system = "https://www.ehealth.fgov.be/standards/fhir/medication/NamingSystem/be-ns-prescription-id"
 * identifier[=].value = "BEP1HUKYN002"
 * identifier[+].system = "urn:be:swh:ns-identifier"
 * identifier[=].value = "SWH-RX-2025-002"

@@ -3,7 +3,7 @@ InstanceOf: BeMedicationPrescription
 Usage: #example
 Title: "Prescription Example 04 - Gutron (Import)"
 Description: "Gutron 5mg - Dose escalation: 2.5mg 3x/day for 1 week, then increase weekly by 2.5mg to 10mg 3x/day maintenance"
-* identifier[+].system = "http://ehealth.fgov.be/standards/fhir/medication/NamingSystem/be-ns-prescription"
+* identifier[+].system = "https://www.ehealth.fgov.be/standards/fhir/medication/NamingSystem/be-ns-prescription-id"
 * identifier[=].value = "BEP1GUTRO004"
 * identifier[+].system = "urn:be:swh:ns-identifier"
 * identifier[=].value = "SWH-RX-2025-004"

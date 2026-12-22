@@ -3,6 +3,11 @@ Description: "If isOffLabelUse is true, reason must be provided"
 Severity: #error
 Expression: "extension.where(url = 'https://www.ehealth.fgov.be/standards/fhir/medication/StructureDefinition/offLabel').hasValue() implies extension.where(url = 'https://www.ehealth.fgov.be/standards/fhir/medication/StructureDefinition/offlabel').exists()"
 
+Invariant: be-inv-prescription-based-on-medication-line
+Description: "A prescription SHOULD refer to the medication line it is based on (extension basedOnMedicationLine)."
+Severity: #warning
+Expression: "extension.where(url = 'https://www.ehealth.fgov.be/standards/fhir/medication/StructureDefinition/BasedOnMedicationLine').exists()"
+
 
 Profile: BeMedicationPrescription
 Title: "BeMedicationPrescription"
@@ -22,7 +27,7 @@ Description: "Medication Request profile - The common structure for medication r
 * identifier contains recip-e 0..1 MS
 * identifier[recip-e] ^short = "Recip-E identifier"
 * identifier[recip-e] ^definition = "The national identifier for medication requests."
-* identifier[recip-e].system = "http://ehealth.fgov.be/standards/fhir/medication/NamingSystem/be-ns-prescription"
+* identifier[recip-e].system = "https://www.ehealth.fgov.be/standards/fhir/medication/NamingSystem/be-ns-prescription-id"
 * identifier[recip-e].value MS
 * groupIdentifier MS
 
@@ -34,9 +39,11 @@ Description: "Medication Request profile - The common structure for medication r
   http://hl7.org/fhir/5.0/StructureDefinition/extension-MedicationRequest.statusChanged named statusChanged 0..1 MS
 
 * obeys dosage-override-reason-required
+* obeys be-inv-prescription-based-on-medication-line
 * dosageInstruction only BeDosage
 
 * extension[basedOnMedicationLine] ^short = "Medication Line where this prescription is based upon"
+* extension[basedOnMedicationLine] ^comment = "A prescription SHOULD be based on a medication line. The element is optional because some prescriptions have no medication line, for example products that are not part of the medication schema; a missing value gives a warning (be-inv-prescription-based-on-medication-line)."
 //* extension[organization] ^short = "The organization where the requester is operating, e.g. an hospital"
 * extension[instructionsForReimbursement] ^short = "Instructions for reimbursement"
 * extension[statusChanged] ^short = "Indicates when the status of the medication request was last changed."
@@ -44,6 +51,7 @@ Description: "Medication Request profile - The common structure for medication r
 For the full definition see here: [http://hl7.org/fhir/R5/medicationrequest-definitions.html#MedicationRequest.statusChanged](http://hl7.org/fhir/R5/medicationrequest-definitions.html#MedicationRequest.statusChanged)"""
 
 * status MS
+* status ^short = "Status of the medication prescription"
 * status from BeMedicationPrescriptionStatusVS
 * statusReason MS
 * statusReason from BeMedicationPrescriptionStatusReasonVS (extensible)
@@ -54,6 +62,8 @@ For the full definition see here: [http://hl7.org/fhir/R5/medicationrequest-defi
 * medication[x] ^short = "The prescribed product, coded with the Belgian authentic source SAM v2"
 * medication[x] ^binding.strength = #example
 * medication[x] ^binding.description = "The medication is identified with a code from the Belgian authentic source SAM v2 (CTI-extended, CNK, VMP group, or ATC), or by a magistral formula. The FHIR example value set of SNOMED CT medication codes is not used in Belgium."
+* medication[x].extension contains BeExtMedicationType named medicationType 0..1 MS
+* medication[x].extension[medicationType] ^short = "Type of medication - magistral, medicinal product, non-medicinal product"
 * reasonCode MS // only if reason/indication is allowed?
 * reasonReference MS // only if reason/indication is allowed?
 * supportingInformation MS
