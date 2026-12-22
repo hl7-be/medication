@@ -134,7 +134,6 @@ groups:
     - StructureDefinition/BeExtOffLabel
     - StructureDefinition/BasedOnMedicationLine
     - StructureDefinition/BeExtRecordedDate
-    - StructureDefinition/BeExtRecorder
     - StructureDefinition/BeExtInstructionsForReimbursement
     - StructureDefinition/BeExtMedicationType
     - StructureDefinition/BeExtMedicationLineRegistrationStatus
@@ -145,6 +144,8 @@ groups:
     resources:
     - ValueSet/be-vs-dispenser-types
     - ValueSet/BeMedicationPrescriptionStatusVS
+    - ValueSet/BeMedicationPrescriptionStatusReasonVS
+    - CodeSystem/BeMedicationPrescriptionStatusReason
     - ValueSet/BeMedicationLineStatusVS
     - ValueSet/BeMedicationLineClinicalStatusVS
     - ValueSet/BeMedicationLineAdherenceStatusReasonVS
@@ -159,7 +160,8 @@ groups:
     - CodeSystem/BeMedicationType
     - NamingSystem/be-ns-cnk-codes
     - NamingSystem/be-ns-cti-extended-code
-    - NamingSystem/be-ns-prescription-ids
+    - NamingSystem/be-ns-prescription-id
+    - NamingSystem/be-ns-medicationline-id
     - NamingSystem/be-ns-product-package-type
     - CodeSystem/BeMedicationLineRegistrationStatus
     - CodeSystem/BeMedicationLineAdherenceStatus
@@ -280,6 +282,7 @@ parameters:
   apply-version: 'true'  
   pin-canonicals: pin-multiples
   special-url-base: https://www.ehealth.fgov.be/standards/fhir/terminology
+  special-url: https://www.ehealth.fgov.be/standards/fhir/core/StructureDefinition/be-ext-business-version
   path-history: https://www.ehealth.fgov.be/standards/fhir/medication/history.html
 
 
