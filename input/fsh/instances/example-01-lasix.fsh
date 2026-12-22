@@ -3,7 +3,7 @@ InstanceOf: BeMedicationPrescription
 Usage: #example
 Title: "Prescription Example 01 - Lasix"
 Description: "Lasix 50 x 40 mg - Every other day (QOD)"
-* identifier[+].system = "http://ehealth.fgov.be/standards/fhir/medication/NamingSystem/be-ns-prescription"
+* identifier[+].system = "https://www.ehealth.fgov.be/standards/fhir/medication/NamingSystem/be-ns-prescription-id"
 * identifier[=].value = "BEP1LASIX001"
 * identifier[+].system = "urn:be:swh:ns-identifier"
 * identifier[=].value = "SWH-RX-2025-001"

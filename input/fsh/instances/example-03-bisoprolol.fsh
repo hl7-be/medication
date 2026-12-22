@@ -3,7 +3,7 @@ InstanceOf: BeMedicationPrescription
 Usage: #example
 Title: "Prescription Example 03 - Bisoprolol (VOS)"
 Description: "Bisoprolol tablets 2.5 mg - 1 x / day 2.5 mg for 3 months (VOS - Voorschrift Op Stofnaam)"
-* identifier[+].system = "http://ehealth.fgov.be/standards/fhir/medication/NamingSystem/be-ns-prescription"
+* identifier[+].system = "https://www.ehealth.fgov.be/standards/fhir/medication/NamingSystem/be-ns-prescription-id"
 * identifier[=].value = "BEP1BISOP003"
 * identifier[+].system = "urn:be:swh:ns-identifier"
 * identifier[=].value = "SWH-RX-2025-003"
